@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Application -->
+    <string name="app_name">UniMeal</string>
+    <string name="restaurant_name">Restaurant Universitaire de Nabeul</string>
+    <string name="app_slogan">Votre restaurant universitaire en ligne</string>
+
+    <!-- Auth -->
+    <string name="login_title">Connexion</string>
+    <string name="login_subtitle">Connectez-vous à votre espace UniMeal</string>
+    <string name="register_title">Inscription</string>
+    <string name="register_subtitle">Créer votre compte étudiant</string>
+    <string name="email_hint">Adresse email universitaire</string>
+    <string name="password_hint">Mot de passe</string>
+    <string name="confirm_password_hint">Confirmer le mot de passe</string>
+    <string name="full_name_hint">Nom complet</string>
+    <string name="student_id_hint">Numéro étudiant</string>
+    <string name="btn_login">Se connecter</string>
+    <string name="btn_register">S\'inscrire</string>
+    <string name="no_account">Pas encore de compte ? S\'inscrire</string>
+    <string name="have_account">Déjà un compte ? Se connecter</string>
+    <string name="btn_logout">Déconnexion</string>
+    <string name="forgot_password">Mot de passe oublié ?</string>
+
+    <!-- Student Navigation -->
+    <string name="nav_home">Accueil</string>
+    <string name="nav_menu">Menu</string>
+    <string name="nav_reservations">Réservations</string>
+    <string name="nav_profile">Profil</string>
+
+    <!-- Student Dashboard -->
+    <string name="dashboard_welcome">Bonjour, %1$s !</string>
+    <string name="dashboard_today_menu">Menu du jour</string>
+    <string name="dashboard_upcoming_reservation">Prochaine réservation</string>
+    <string name="dashboard_announcements">Annonces</string>
+    <string name="dashboard_quick_reserve">Réserver un repas</string>
+
+    <!-- Menu -->
+    <string name="menu_title">Menu de la semaine</string>
+    <string name="menu_today">Aujourd\'hui</string>
+    <string name="meal_service_lunch">Déjeuner</string>
+    <string name="meal_service_dinner">Dîner</string>
+    <string name="category_starter">Entrée</string>
+    <string name="category_main">Plat principal</string>
+    <string name="category_side">Accompagnement</string>
+    <string name="category_dessert">Dessert</string>
+    <string name="category_beverage">Boisson</string>
+    <string name="menu_capacity">Capacité : %1$d repas</string>
+    <string name="menu_reserved">%1$d réservés</string>
+
+    <!-- Reservations -->
+    <string name="reservation_title">Mes réservations</string>
+    <string name="reserve_meal">Réserver un repas</string>
+    <string name="reservation_history">Historique des réservations</string>
+    <string name="reservation_active">Réservations actives</string>
+    <string name="status_confirmed">Confirmée</string>
+    <string name="status_cancelled">Annulée</string>
+    <string name="status_collected">Récupérée</string>
+    <string name="status_missed">Non présentée</string>
+    <string name="cancel_reservation">Annuler la réservation</string>
+    <string name="view_qr_code">Voir le QR Code</string>
+    <string name="reservation_date">Date : %1$s</string>
+    <string name="reservation_service">Service : %1$s</string>
+    <string name="reservation_status">Statut : %1$s</string>
+    <string name="no_reservations">Aucune réservation trouvée</string>
+
+    <!-- QR Code -->
+    <string name="qr_title">Mon QR Code</string>
+    <string name="qr_instructions">Présentez ce QR code à l\'entrée du restaurant</string>
+    <string name="qr_valid">QR Code valide</string>
+    <string name="qr_used">Ce QR code a déjà été utilisé</string>
+
+    <!-- Feedback -->
+    <string name="feedback_title">Votre avis</string>
+    <string name="feedback_rating">Note globale</string>
+    <string name="feedback_comment">Commentaire (optionnel)</string>
+    <string name="feedback_category">Catégorie</string>
+    <string name="feedback_send">Envoyer</string>
+    <string name="feedback_success">Avis envoyé avec succès. Merci !</string>
+    <string name="feedback_category_compliment">Compliment</string>
+    <string name="feedback_category_complaint">Réclamation</string>
+    <string name="feedback_category_suggestion">Suggestion</string>
+    <string name="feedback_category_problem">Problème signalé</string>
+
+    <!-- Admin Navigation -->
+    <string name="admin_nav_dashboard">Tableau de bord</string>
+    <string name="admin_nav_menus">Menus</string>
+    <string name="admin_nav_reservations">Réservations</string>
+    <string name="admin_nav_students">Étudiants</string>
+    <string name="admin_nav_predictions">Prévisions IA</string>
+    <string name="admin_nav_settings">Paramètres</string>
+
+    <!-- Admin Dashboard -->
+    <string name="admin_dashboard_title">Tableau de bord</string>
+    <string name="admin_total_students">Étudiants inscrits</string>
+    <string name="admin_today_reservations">Réservations aujourd\'hui</string>
+    <string name="admin_meals_collected">Repas récupérés</string>
+    <string name="admin_remaining">Repas restants</string>
+    <string name="admin_cancellations">Annulations</string>
+    <string name="admin_published_menus">Menus publiés</string>
+
+    <!-- Menu Management -->
+    <string name="admin_menu_title">Gestion des menus</string>
+    <string name="add_menu">Nouveau menu</string>
+    <string name="edit_menu">Modifier le menu</string>
+    <string name="delete_menu">Supprimer le menu</string>
+    <string name="publish_menu">Publier le menu</string>
+    <string name="menu_name_hint">Nom du menu</string>
+    <string name="menu_date_hint">Date</string>
+    <string name="menu_starter_hint">Entrée</string>
+    <string name="menu_main_hint">Plat principal</string>
+    <string name="menu_side_hint">Accompagnement</string>
+    <string name="menu_dessert_hint">Dessert</string>
+    <string name="menu_beverage_hint">Boisson</string>
+    <string name="menu_capacity_hint">Capacité (nombre de repas)</string>
+    <string name="menu_description_hint">Description (optionnel)</string>
+    <string name="btn_save_menu">Enregistrer le menu</string>
+
+    <!-- QR Scanner -->
+    <string name="qr_scanner_title">Scanner QR Code</string>
+    <string name="qr_scan_instruction">Pointez la caméra vers le QR code du ticket</string>
+    <string name="qr_scan_success">Repas validé avec succès !</string>
+    <string name="qr_scan_error">QR code invalide ou déjà utilisé</string>
+    <string name="qr_already_used">Ce repas a déjà été récupéré</string>
+    <string name="qr_wrong_date">Ce QR code n\'est pas valide pour aujourd\'hui</string>
+    <string name="qr_not_found">Réservation introuvable</string>
+
+    <!-- Students -->
+    <string name="admin_students_title">Gestion des étudiants</string>
+    <string name="student_search_hint">Rechercher un étudiant…</string>
+    <string name="student_activate">Activer le compte</string>
+    <string name="student_deactivate">Désactiver le compte</string>
+
+    <!-- AI Predictions -->
+    <string name="prediction_title">Prévisions IA</string>
+    <string name="prediction_date">Date de prévision</string>
+    <string name="prediction_service">Service repas</string>
+    <string name="prediction_calculate">Calculer la prévision</string>
+    <string name="prediction_result">Repas prévus : %1$d</string>
+    <string name="prediction_recommendation">Recommandation : Préparer environ %1$d repas</string>
+    <string name="prediction_history">Historique des prévisions</string>
+    <string name="prediction_api_unavailable">Service IA non disponible. Vérifiez la connexion au serveur de prévisions.</string>
+    <string name="prediction_demo_data">Prévision basée sur des données de démonstration synthétiques.</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Paramètres du restaurant</string>
+    <string name="settings_restaurant_name">Nom du restaurant</string>
+    <string name="settings_opening_hours">Horaires d\'ouverture</string>
+    <string name="settings_lunch_service">Service déjeuner</string>
+    <string name="settings_dinner_service">Service dîner</string>
+    <string name="settings_capacity">Capacité par défaut</string>
+    <string name="settings_reservation_deadline">Délai limite de réservation (heures)</string>
+    <string name="settings_cancellation_deadline">Délai limite d\'annulation (heures)</string>
+    <string name="btn_save_settings">Enregistrer</string>
+    <string name="settings_saved">Paramètres enregistrés</string>
+
+    <!-- General -->
+    <string name="btn_confirm">Confirmer</string>
+    <string name="btn_cancel">Annuler</string>
+    <string name="btn_close">Fermer</string>
+    <string name="btn_retry">Réessayer</string>
+    <string name="btn_see_all">Voir tout</string>
+    <string name="loading">Chargement…</string>
+    <string name="error_generic">Une erreur s\'est produite. Veuillez réessayer.</string>
+    <string name="error_network">Vérifiez votre connexion internet.</string>
+    <string name="error_no_data">Aucune donnée disponible.</string>
+    <string name="error_field_required">Ce champ est obligatoire.</string>
+    <string name="error_invalid_email">Email invalide.</string>
+    <string name="error_password_short">Le mot de passe doit contenir au moins 6 caractères.</string>
+    <string name="error_password_mismatch">Les mots de passe ne correspondent pas.</string>
+    <string name="error_duplicate_reservation">Vous avez déjà une réservation pour ce service.</string>
+    <string name="error_capacity_full">La capacité maximale est atteinte pour ce service.</string>
+    <string name="success_reservation">Réservation confirmée avec succès !</string>
+    <string name="success_cancelled">Réservation annulée.</string>
+    <string name="confirm_cancel_reservation">Voulez-vous annuler cette réservation ?</string>
+    <string name="confirm_delete_menu">Voulez-vous supprimer ce menu ?</string>
+
+    <!-- Announcements -->
+    <string name="no_announcements">Aucune annonce en ce moment.</string>
+    <string name="restaurant_hours">Horaires : %1$s</string>
+</resources>

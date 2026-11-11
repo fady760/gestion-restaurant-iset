@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:layout_marginVertical="4dp" app:cardCornerRadius="16dp" app:cardElevation="2dp"
+    android:clickable="true" android:focusable="true" android:foreground="?attr/selectableItemBackground">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="16dp">
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical">
+
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:orientation="vertical">
+                <TextView android:id="@+id/tvStudentName" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:text="Ahmed Ben Ali"
+                    android:textStyle="bold" android:textSize="15sp" android:textColor="@color/text_primary"/>
+                <TextView android:id="@+id/tvStudentEmail" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:text="ahmed@univ-nabeul.tn"
+                    android:textSize="12sp" android:textColor="@color/text_secondary" android:layout_marginTop="2dp"/>
+                <TextView android:id="@+id/tvStudentId" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:text="N° 2024001"
+                    android:textSize="12sp" android:textColor="@color/text_hint" android:layout_marginTop="2dp"/>
+            </LinearLayout>
+
+            <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:orientation="vertical" android:gravity="end">
+                <TextView android:id="@+id/tvStudentStatus" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:text="Actif"
+                    android:textSize="11sp" android:textStyle="bold"
+                    android:paddingHorizontal="10dp" android:paddingVertical="4dp"
+                    android:background="@drawable/bg_status_confirmed" android:textColor="@color/status_confirmed"
+                    android:layout_marginBottom="8dp"/>
+                <com.google.android.material.button.MaterialButton android:id="@+id/btnToggleStudent"
+                    android:layout_width="wrap_content" android:layout_height="32dp"
+                    android:text="Désactiver" android:textSize="11sp"
+                    style="@style/UniMeal.Button.Danger" app:strokeWidth="0dp"/>
+                <com.google.android.material.button.MaterialButton android:id="@+id/btnDeleteStudent"
+                    android:layout_width="wrap_content" android:layout_height="32dp"
+                    android:layout_marginTop="4dp"
+                    android:text="Supprimer" android:textSize="11sp"
+                    style="@style/UniMeal.Button.Danger" app:strokeWidth="0dp"/>
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

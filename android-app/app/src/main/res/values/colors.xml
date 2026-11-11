@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Primary Green Palette — UniMeal brand colors -->
+    <color name="primary">#2E7D32</color>
+    <color name="primary_dark">#1B5E20</color>
+    <color name="primary_light">#4CAF50</color>
+    <color name="primary_container">#C8E6C9</color>
+    <color name="on_primary">#FFFFFF</color>
+    <color name="on_primary_container">#1B5E20</color>
+
+    <!-- Secondary palette -->
+    <color name="secondary">#558B2F</color>
+    <color name="secondary_light">#8BC34A</color>
+    <color name="secondary_container">#DCEDC8</color>
+    <color name="on_secondary">#FFFFFF</color>
+
+    <!-- Surface and background -->
+    <color name="background">#FAFAFA</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="surface_variant">#F5F5F5</color>
+    <color name="card_background">#FFFFFF</color>
+
+    <!-- Text colors -->
+    <color name="text_primary">#212121</color>
+    <color name="text_secondary">#757575</color>
+    <color name="text_hint">#9E9E9E</color>
+    <color name="text_on_primary">#FFFFFF</color>
+
+    <!-- Status colors -->
+    <color name="status_confirmed">#2E7D32</color>
+    <color name="status_cancelled">#C62828</color>
+    <color name="status_collected">#1565C0</color>
+    <color name="status_missed">#F57F17</color>
+    <color name="status_default">#757575</color>
+
+    <!-- Error -->
+    <color name="error">#B00020</color>
+    <color name="error_light">#FFCDD2</color>
+
+    <!-- Divider and borders -->
+    <color name="divider">#E0E0E0</color>
+    <color name="border">#BDBDBD</color>
+
+    <!-- Overlay -->
+    <color name="scrim">#80000000</color>
+    <color name="card_shadow">#1A000000</color>
+
+    <!-- Bottom Navigation -->
+    <color name="bottom_nav_active">#2E7D32</color>
+    <color name="bottom_nav_inactive">#9E9E9E</color>
+
+    <!-- Dashboard card colors -->
+    <color name="card_blue">#1565C0</color>
+    <color name="card_orange">#E65100</color>
+    <color name="card_purple">#6A1B9A</color>
+    <color name="card_teal">#00695C</color>
+    <color name="card_red">#B71C1C</color>
+    <color name="card_green">#1B5E20</color>
+
+    <!-- Splash gradient -->
+    <color name="splash_start">#1B5E20</color>
+    <color name="splash_end">#4CAF50</color>
+
+    <!-- White and transparent -->
+    <color name="white">#FFFFFF</color>
+    <color name="transparent">#00000000</color>
+</resources>

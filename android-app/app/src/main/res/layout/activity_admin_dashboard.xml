@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background">
+
+    <com.google.android.material.appbar.AppBarLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <androidx.appcompat.widget.Toolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            android:background="@color/primary"
+            app:titleTextColor="@color/white"
+            app:title="Tableau de bord"/>
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="80dp">
+
+            <!-- Header -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/primary"
+                android:padding="16dp"
+                android:orientation="vertical">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Espace Administrateur" android:textColor="@color/white"
+                    android:textSize="14sp" android:alpha="0.8"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Restaurant Universitaire de Nabeul"
+                    android:textColor="@color/primary_container" android:textSize="12sp"/>
+            </LinearLayout>
+
+            <!-- KPI Cards Row 1 -->
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="Statistiques du jour" android:textStyle="bold" android:textSize="16sp"
+                android:textColor="@color/text_primary" android:padding="16dp"/>
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:paddingHorizontal="12dp">
+                <!-- Total students -->
+                <com.google.android.material.card.MaterialCardView android:layout_width="0dp"
+                    android:layout_height="100dp" android:layout_weight="1" android:layout_margin="4dp"
+                    app:cardCornerRadius="16dp" app:cardElevation="4dp" app:cardBackgroundColor="@color/card_green">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
+                        android:orientation="vertical" android:gravity="center" android:padding="8dp">
+                        <TextView android:id="@+id/tvStatStudents" android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" android:text="0" android:textSize="28sp"
+                            android:textStyle="bold" android:textColor="@color/white"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Étudiants" android:textSize="11sp" android:textColor="@color/white" android:alpha="0.8"/>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+                <!-- Today reservations -->
+                <com.google.android.material.card.MaterialCardView android:layout_width="0dp"
+                    android:layout_height="100dp" android:layout_weight="1" android:layout_margin="4dp"
+                    app:cardCornerRadius="16dp" app:cardElevation="4dp" app:cardBackgroundColor="@color/card_blue">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
+                        android:orientation="vertical" android:gravity="center" android:padding="8dp">
+                        <TextView android:id="@+id/tvStatReservations" android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" android:text="0" android:textSize="28sp"
+                            android:textStyle="bold" android:textColor="@color/white"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Réservations" android:textSize="11sp" android:textColor="@color/white" android:alpha="0.8"/>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:paddingHorizontal="12dp" android:layout_marginTop="4dp">
+                <!-- Collected -->
+                <com.google.android.material.card.MaterialCardView android:layout_width="0dp"
+                    android:layout_height="100dp" android:layout_weight="1" android:layout_margin="4dp"
+                    app:cardCornerRadius="16dp" app:cardElevation="4dp" app:cardBackgroundColor="@color/card_teal">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
+                        android:orientation="vertical" android:gravity="center" android:padding="8dp">
+                        <TextView android:id="@+id/tvStatCollected" android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" android:text="0" android:textSize="28sp"
+                            android:textStyle="bold" android:textColor="@color/white"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Récupérés" android:textSize="11sp" android:textColor="@color/white" android:alpha="0.8"/>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+                <!-- Remaining -->
+                <com.google.android.material.card.MaterialCardView android:layout_width="0dp"
+                    android:layout_height="100dp" android:layout_weight="1" android:layout_margin="4dp"
+                    app:cardCornerRadius="16dp" app:cardElevation="4dp" app:cardBackgroundColor="@color/card_orange">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
+                        android:orientation="vertical" android:gravity="center" android:padding="8dp">
+                        <TextView android:id="@+id/tvStatRemaining" android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" android:text="0" android:textSize="28sp"
+                            android:textStyle="bold" android:textColor="@color/white"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Restants" android:textSize="11sp" android:textColor="@color/white" android:alpha="0.8"/>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:paddingHorizontal="12dp" android:layout_marginTop="4dp">
+                <com.google.android.material.card.MaterialCardView android:layout_width="0dp"
+                    android:layout_height="100dp" android:layout_weight="1" android:layout_margin="4dp"
+                    app:cardCornerRadius="16dp" app:cardElevation="4dp" app:cardBackgroundColor="@color/card_red">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
+                        android:orientation="vertical" android:gravity="center" android:padding="8dp">
+                        <TextView android:id="@+id/tvStatCancelled" android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" android:text="0" android:textSize="28sp"
+                            android:textStyle="bold" android:textColor="@color/white"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Annulations" android:textSize="11sp" android:textColor="@color/white" android:alpha="0.8"/>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+                <com.google.android.material.card.MaterialCardView android:layout_width="0dp"
+                    android:layout_height="100dp" android:layout_weight="1" android:layout_margin="4dp"
+                    app:cardCornerRadius="16dp" app:cardElevation="4dp" app:cardBackgroundColor="@color/card_purple">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
+                        android:orientation="vertical" android:gravity="center" android:padding="8dp">
+                        <TextView android:id="@+id/tvStatMenus" android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" android:text="0" android:textSize="28sp"
+                            android:textStyle="bold" android:textColor="@color/white"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Menus publiés" android:textSize="11sp" android:textColor="@color/white" android:alpha="0.8"/>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
+
+            <!-- Quick Actions -->
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="Accès rapide" android:textStyle="bold" android:textSize="16sp"
+                android:textColor="@color/text_primary" android:padding="16dp"/>
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:paddingHorizontal="12dp">
+                <com.google.android.material.card.MaterialCardView android:id="@+id/cardQuickMenus"
+                    android:layout_width="0dp" android:layout_height="80dp" android:layout_weight="1"
+                    android:layout_margin="4dp" app:cardCornerRadius="16dp" app:cardElevation="2dp"
+                    android:clickable="true" android:focusable="true">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
+                        android:orientation="vertical" android:gravity="center">
+                        <ImageView android:layout_width="24dp" android:layout_height="24dp"
+                            android:src="@drawable/ic_menu_food" app:tint="@color/primary"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Menus" android:textSize="12sp" android:textColor="@color/primary" android:layout_marginTop="4dp"/>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+                <com.google.android.material.card.MaterialCardView android:id="@+id/cardQuickReservations"
+                    android:layout_width="0dp" android:layout_height="80dp" android:layout_weight="1"
+                    android:layout_margin="4dp" app:cardCornerRadius="16dp" app:cardElevation="2dp"
+                    android:clickable="true" android:focusable="true">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
+                        android:orientation="vertical" android:gravity="center">
+                        <ImageView android:layout_width="24dp" android:layout_height="24dp"
+                            android:src="@drawable/ic_reservation" app:tint="@color/primary"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Réservations" android:textSize="12sp" android:textColor="@color/primary" android:layout_marginTop="4dp"/>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+                <com.google.android.material.card.MaterialCardView android:id="@+id/cardQuickStudents"
+                    android:layout_width="0dp" android:layout_height="80dp" android:layout_weight="1"
+                    android:layout_margin="4dp" app:cardCornerRadius="16dp" app:cardElevation="2dp"
+                    android:clickable="true" android:focusable="true">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
+                        android:orientation="vertical" android:gravity="center">
+                        <ImageView android:layout_width="24dp" android:layout_height="24dp"
+                            android:src="@drawable/ic_students" app:tint="@color/primary"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Étudiants" android:textSize="12sp" android:textColor="@color/primary" android:layout_marginTop="4dp"/>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+                <com.google.android.material.card.MaterialCardView android:id="@+id/cardQuickPredictions"
+                    android:layout_width="0dp" android:layout_height="80dp" android:layout_weight="1"
+                    android:layout_margin="4dp" app:cardCornerRadius="16dp" app:cardElevation="2dp"
+                    android:clickable="true" android:focusable="true">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
+                        android:orientation="vertical" android:gravity="center">
+                        <ImageView android:layout_width="24dp" android:layout_height="24dp"
+                            android:src="@drawable/ic_ai" app:tint="@color/primary"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Prévisions IA" android:textSize="12sp" android:textColor="@color/primary" android:layout_marginTop="4dp"/>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:paddingHorizontal="12dp" android:layout_marginTop="8dp">
+                <com.google.android.material.card.MaterialCardView android:id="@+id/cardQuickScanner"
+                    android:layout_width="0dp" android:layout_height="80dp" android:layout_weight="1"
+                    android:layout_margin="4dp" app:cardCornerRadius="16dp" app:cardElevation="2dp"
+                    android:clickable="true" android:focusable="true">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
+                        android:orientation="vertical" android:gravity="center">
+                        <ImageView android:layout_width="24dp" android:layout_height="24dp"
+                            android:src="@drawable/ic_check" app:tint="@color/primary"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Scanner QR" android:textSize="12sp" android:textColor="@color/primary" android:layout_marginTop="4dp"/>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+                <com.google.android.material.card.MaterialCardView android:id="@+id/cardQuickFeedback"
+                    android:layout_width="0dp" android:layout_height="80dp" android:layout_weight="1"
+                    android:layout_margin="4dp" app:cardCornerRadius="16dp" app:cardElevation="2dp"
+                    android:clickable="true" android:focusable="true">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
+                        android:orientation="vertical" android:gravity="center">
+                        <ImageView android:layout_width="24dp" android:layout_height="24dp"
+                            android:src="@drawable/ic_filter" app:tint="@color/primary"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Avis Étudiants" android:textSize="12sp" android:textColor="@color/primary" android:layout_marginTop="4dp"/>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+                <com.google.android.material.card.MaterialCardView android:id="@+id/cardQuickSettings"
+                    android:layout_width="0dp" android:layout_height="80dp" android:layout_weight="1"
+                    android:layout_margin="4dp" app:cardCornerRadius="16dp" app:cardElevation="2dp"
+                    android:clickable="true" android:focusable="true">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
+                        android:orientation="vertical" android:gravity="center">
+                        <ImageView android:layout_width="24dp" android:layout_height="24dp"
+                            android:src="@drawable/ic_settings" app:tint="@color/primary"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Paramètres" android:textSize="12sp" android:textColor="@color/primary" android:layout_marginTop="4dp"/>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
+
+            <ProgressBar android:id="@+id/progressBar" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:layout_gravity="center"
+                android:visibility="gone" android:layout_margin="16dp"/>
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottomNav"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        app:menu="@menu/admin_bottom_nav"
+        android:background="@color/surface"
+        app:itemIconTint="@color/bottom_nav_selector"
+        app:itemTextColor="@color/bottom_nav_selector"
+        app:elevation="8dp"/>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

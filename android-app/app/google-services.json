@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "748439044339",
+    "project_id": "unimeal-99535",
+    "storage_bucket": "unimeal-99535.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:748439044339:android:eb2093ef8db6035a0e7786",
+        "android_client_info": {
+          "package_name": "com.unimeal.nabeul"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDj3z1BrJiiCPiw5FlM8SzjUHUw6AB6cCQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

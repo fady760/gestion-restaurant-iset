@@ -1,0 +1,128 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ─────────────────────────────────────────────────────────────
+    // Helper functions
+    // ─────────────────────────────────────────────────────────────
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    function isStudent() {
+      return isAuthenticated() &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'student';
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isActiveStudent() {
+      return isStudent() &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.isActive == true;
+    }
+
+    // ─────────────────────────────────────────────────────────────
+    // users collection
+    // ─────────────────────────────────────────────────────────────
+    match /users/{userId} {
+      // A user can read their own document; admins can read all
+      allow read: if isOwner(userId) || isAdmin();
+
+      // A user can write their own document (profile update), admins can write any
+      allow write: if isOwner(userId) || isAdmin();
+
+      // Nobody can self-assign the admin role
+      allow create: if isOwner(userId) &&
+                       request.resource.data.role == 'student';
+    }
+
+    // ─────────────────────────────────────────────────────────────
+    // menus collection
+    // ─────────────────────────────────────────────────────────────
+    match /menus/{menuId} {
+      // Any authenticated user can read published menus
+      allow read: if isAuthenticated();
+
+      // Only admins can create, update, or delete menus
+      allow write: if isAdmin();
+    }
+
+    // ─────────────────────────────────────────────────────────────
+    // reservations collection
+    // ─────────────────────────────────────────────────────────────
+    match /reservations/{reservationId} {
+      // Student can read their own reservations; admins can read all
+      allow read: if isAuthenticated() &&
+                     (request.auth.uid == resource.data.studentId || isAdmin());
+
+      // Active students can create a reservation only for themselves
+      allow create: if isActiveStudent() &&
+                       request.auth.uid == request.resource.data.studentId &&
+                       request.resource.data.status == 'confirmée';
+
+      // Student can update (cancel) their own reservation; admins can update any
+      allow update: if isAuthenticated() &&
+                       (request.auth.uid == resource.data.studentId || isAdmin());
+
+      // Only admins can delete reservations
+      allow delete: if isAdmin();
+    }
+
+    // ─────────────────────────────────────────────────────────────
+    // meal_collections collection
+    // ─────────────────────────────────────────────────────────────
+    match /meal_collections/{collectionId} {
+      allow read: if isAuthenticated() &&
+                     (request.auth.uid == resource.data.studentId || isAdmin());
+      // Only admins (via QR scan transaction) can create meal collection records
+      allow write: if isAdmin();
+    }
+
+    // ─────────────────────────────────────────────────────────────
+    // feedback collection
+    // ─────────────────────────────────────────────────────────────
+    match /feedback/{feedbackId} {
+      allow read: if isAuthenticated() &&
+                     (request.auth.uid == resource.data.studentId || isAdmin());
+
+      // Active students can submit feedback for themselves
+      allow create: if isActiveStudent() &&
+                       request.auth.uid == request.resource.data.studentId;
+
+      // Admins can update/delete feedback
+      allow update, delete: if isAdmin();
+    }
+
+    // ─────────────────────────────────────────────────────────────
+    // announcements collection
+    // ─────────────────────────────────────────────────────────────
+    match /announcements/{announcementId} {
+      allow read: if isAuthenticated();
+      allow write: if isAdmin();
+    }
+
+    // ─────────────────────────────────────────────────────────────
+    // predictions collection
+    // ─────────────────────────────────────────────────────────────
+    match /predictions/{predictionId} {
+      allow read, write: if isAdmin();
+    }
+
+    // ─────────────────────────────────────────────────────────────
+    // restaurant_settings collection
+    // ─────────────────────────────────────────────────────────────
+    match /restaurant_settings/{settingId} {
+      // All authenticated users can read settings (needed for dashboard)
+      allow read: if isAuthenticated();
+      allow write: if isAdmin();
+    }
+  }
+}

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:layout_marginVertical="4dp" app:cardCornerRadius="16dp" app:cardElevation="2dp">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="16dp">
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical">
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:orientation="vertical">
+                <TextView android:id="@+id/tvFeedbackStudent" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:text="Ahmed Ben Ali"
+                    android:textStyle="bold" android:textSize="14sp" android:textColor="@color/text_primary"/>
+                <TextView android:id="@+id/tvFeedbackDate" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:text="11 novembre 2026 — Déjeuner"
+                    android:textSize="12sp" android:textColor="@color/text_secondary" android:layout_marginTop="2dp"/>
+            </LinearLayout>
+            <RatingBar android:id="@+id/ratingBarItem" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:numStars="5" android:stepSize="1" android:rating="4"
+                style="?android:attr/ratingBarStyleSmall" android:isIndicator="true"/>
+        </LinearLayout>
+
+        <TextView android:id="@+id/tvFeedbackCategory" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:text="Compliment"
+            android:textSize="11sp" android:textColor="@color/primary"
+            android:background="@color/primary_container"
+            android:paddingHorizontal="8dp" android:paddingVertical="2dp"
+            android:layout_marginTop="8dp"/>
+
+        <View android:layout_width="match_parent" android:layout_height="1dp"
+            android:background="@color/divider" android:layout_marginVertical="8dp"/>
+
+        <TextView android:id="@+id/tvFeedbackComment" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="Très bon repas aujourd'hui !"
+            android:textSize="13sp" android:textColor="@color/text_primary"
+            android:maxLines="3" android:ellipsize="end"/>
+
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>
