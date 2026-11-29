@@ -16,8 +16,4 @@
         android:id="@+id/admin_nav_students"
         android:icon="@drawable/ic_students"
         android:title="@string/admin_nav_students" />
-    <item
-        android:id="@+id/admin_nav_predictions"
-        android:icon="@drawable/ic_ai"
-        android:title="@string/admin_nav_predictions" />
 </menu>

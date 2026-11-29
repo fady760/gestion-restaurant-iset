@@ -54,6 +54,7 @@ public class StudentDashboardActivity extends AppCompatActivity {
     private AnnouncementAdapter announcementAdapter;
     private String currentUserId;
     private String currentReservationId;
+    private String currentMenuService = Constants.SERVICE_LUNCH;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -107,8 +108,11 @@ public class StudentDashboardActivity extends AppCompatActivity {
                     startActivity(new Intent(this, MenuActivity.class)));
         }
 
-        btnReserveNow.setOnClickListener(v ->
-                startActivity(new Intent(this, ReservationActivity.class)));
+        btnReserveNow.setOnClickListener(v -> {
+            Intent intent = new Intent(this, ReservationActivity.class);
+            intent.putExtra("menu_service", currentMenuService);
+            startActivity(intent);
+        });
 
         if (btnViewQR != null) {
             btnViewQR.setOnClickListener(v -> {
@@ -132,7 +136,7 @@ public class StudentDashboardActivity extends AppCompatActivity {
                 overridePendingTransition(0, 0);
                 return true;
             } else if (id == R.id.nav_reservations) {
-                startActivity(new Intent(this, ReservationHistoryActivity.class));
+                startActivity(new Intent(this, StudentProfileActivity.class));
                 overridePendingTransition(0, 0);
                 return true;
             } else if (id == R.id.nav_profile) {
@@ -184,6 +188,7 @@ public class StudentDashboardActivity extends AppCompatActivity {
                     }
                     if (menu == null) menu = menus.get(0);
 
+                    currentMenuService = menu.getMealService();
                     tvMenuService.setText(DateUtils.getMealServiceDisplay(menu.getMealService()));
                     tvMenuStarter.setText(menu.getStarter() != null ? menu.getStarter() : "-");
                     tvMenuMain.setText(menu.getMainCourse() != null ? menu.getMainCourse() : "-");

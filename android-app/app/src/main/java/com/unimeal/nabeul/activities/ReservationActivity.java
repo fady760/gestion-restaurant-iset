@@ -143,12 +143,24 @@ public class ReservationActivity extends AppCompatActivity {
 
         menuRepo.getMenusByDate(selectedDate, menus -> {
             Menu found = null;
-            for (Menu m : menus) {
-                if (selectedService.equals(m.getMealService()) && m.isPublished()) {
-                    found = m;
-                    break;
+            if (menus != null && !menus.isEmpty()) {
+                for (Menu m : menus) {
+                    if (selectedService.equalsIgnoreCase(m.getMealService())) {
+                        found = m;
+                        break;
+                    }
+                }
+                if (found == null) {
+                    found = menus.get(0);
+                    selectedService = found.getMealService();
+                    if (Constants.SERVICE_DINNER.equalsIgnoreCase(selectedService)) {
+                        rbDinner.setChecked(true);
+                    } else {
+                        rbLunch.setChecked(true);
+                    }
                 }
             }
+
             if (found == null) {
                 tvPreviewMenu.setText("Aucun menu disponible pour ce service.");
                 tvCapacityInfo.setText("");

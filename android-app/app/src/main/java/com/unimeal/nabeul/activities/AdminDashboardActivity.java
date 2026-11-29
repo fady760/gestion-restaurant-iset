@@ -77,10 +77,7 @@ public class AdminDashboardActivity extends AppCompatActivity {
         MaterialCardView cardMenus = findViewById(R.id.cardQuickMenus);
         MaterialCardView cardReservations = findViewById(R.id.cardQuickReservations);
         MaterialCardView cardStudents = findViewById(R.id.cardQuickStudents);
-        MaterialCardView cardPredictions = findViewById(R.id.cardQuickPredictions);
         MaterialCardView cardScanner = findViewById(R.id.cardQuickScanner);
-        MaterialCardView cardFeedback = findViewById(R.id.cardQuickFeedback);
-        MaterialCardView cardSettings = findViewById(R.id.cardQuickSettings);
 
         if (cardMenus != null) cardMenus.setOnClickListener(v ->
                 startActivity(new Intent(this, AdminMenuActivity.class)));
@@ -88,14 +85,8 @@ public class AdminDashboardActivity extends AppCompatActivity {
                 startActivity(new Intent(this, AdminReservationActivity.class)));
         if (cardStudents != null) cardStudents.setOnClickListener(v ->
                 startActivity(new Intent(this, AdminStudentActivity.class)));
-        if (cardPredictions != null) cardPredictions.setOnClickListener(v ->
-                startActivity(new Intent(this, AdminPredictionActivity.class)));
         if (cardScanner != null) cardScanner.setOnClickListener(v ->
                 startActivity(new Intent(this, QRScannerActivity.class)));
-        if (cardFeedback != null) cardFeedback.setOnClickListener(v ->
-                startActivity(new Intent(this, AdminFeedbackActivity.class)));
-        if (cardSettings != null) cardSettings.setOnClickListener(v ->
-                startActivity(new Intent(this, AdminSettingsActivity.class)));
     }
 
     private void setupBottomNavigation() {
@@ -114,10 +105,6 @@ public class AdminDashboardActivity extends AppCompatActivity {
                 return true;
             } else if (id == R.id.admin_nav_students) {
                 startActivity(new Intent(this, AdminStudentActivity.class));
-                overridePendingTransition(0, 0);
-                return true;
-            } else if (id == R.id.admin_nav_predictions) {
-                startActivity(new Intent(this, AdminPredictionActivity.class));
                 overridePendingTransition(0, 0);
                 return true;
             }

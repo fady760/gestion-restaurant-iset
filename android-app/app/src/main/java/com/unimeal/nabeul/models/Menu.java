@@ -141,6 +141,6 @@ public class Menu {
      * @return true si le statut est "published"
      */
     public boolean isPublished() {
-        return "published".equals(status);
+        return status == null || "published".equals(status);
     }
 }

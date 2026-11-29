@@ -38,9 +38,7 @@ public final class Constants {
     public static final String COLLECTION_MENUS            = "menus";
     public static final String COLLECTION_RESERVATIONS     = "reservations";
     public static final String COLLECTION_MEAL_COLLECTIONS = "meal_collections";
-    public static final String COLLECTION_FEEDBACK         = "feedback";
     public static final String COLLECTION_ANNOUNCEMENTS    = "announcements";
-    public static final String COLLECTION_PREDICTIONS      = "predictions";
     public static final String COLLECTION_SETTINGS         = "restaurant_settings";
 
     // ─── Champs Firestore ─────────────────────────────────────────────────────

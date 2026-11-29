@@ -11,17 +11,14 @@ import com.google.firebase.firestore.Query;
 
 import com.unimeal.nabeul.firebase.FirebaseManager;
 import com.unimeal.nabeul.models.Announcement;
-import com.unimeal.nabeul.models.Prediction;
 import com.unimeal.nabeul.models.RestaurantSettings;
 import com.unimeal.nabeul.utils.Constants;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 /**
- * Repository pour les prévisions IA, paramètres restaurant et annonces.
+ * Repository pour les paramètres restaurant et les annonces.
  */
 public class SettingsRepository {
 
@@ -92,54 +89,4 @@ public class SettingsRepository {
                 .addOnCompleteListener(callback);
     }
 
-    // ─── Prévisions IA ────────────────────────────────────────────────────────
-
-    /** Sauvegarde une prévision IA en Firestore. */
-    public void savePrediction(Prediction prediction,
-                                OnCompleteListener<DocumentReference> callback) {
-        prediction.setCreatedAt(Timestamp.now());
-        db.collection(Constants.COLLECTION_PREDICTIONS)
-                .add(prediction)
-                .addOnSuccessListener(ref -> {
-                    prediction.setPredictionId(ref.getId());
-                    ref.update("predictionId", ref.getId());
-                })
-                .addOnCompleteListener(callback);
-    }
-
-    /** Récupère l'historique des prévisions IA (10 dernières). */
-    public void getPredictionHistory(OnSuccessListener<List<Prediction>> success,
-                                     OnFailureListener failure) {
-        db.collection(Constants.COLLECTION_PREDICTIONS)
-                .orderBy("createdAt", Query.Direction.DESCENDING)
-                .limit(20)
-                .get()
-                .addOnSuccessListener(query -> {
-                    List<Prediction> list = new ArrayList<>();
-                    for (DocumentSnapshot doc : query.getDocuments()) {
-                        Prediction p = doc.toObject(Prediction.class);
-                        if (p != null) list.add(p);
-                    }
-                    success.onSuccess(list);
-                })
-                .addOnFailureListener(failure);
-    }
-
-    /** Données historiques pour le contexte IA (7 derniers jours de stats). */
-    public void getHistoricalAttendance(int days,
-                                        OnSuccessListener<List<Map<String, Object>>> success,
-                                        OnFailureListener failure) {
-        db.collection(Constants.COLLECTION_MEAL_COLLECTIONS)
-                .orderBy("collectedAt", Query.Direction.DESCENDING)
-                .limit(days * 2L)
-                .get()
-                .addOnSuccessListener(query -> {
-                    List<Map<String, Object>> list = new ArrayList<>();
-                    for (DocumentSnapshot doc : query.getDocuments()) {
-                        list.add(doc.getData());
-                    }
-                    success.onSuccess(list);
-                })
-                .addOnFailureListener(failure);
-    }
 }
